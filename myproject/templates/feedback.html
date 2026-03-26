@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Feedback Form</h1>
+<form action="{% url 'feedback' %}" method="POST">
+    {% csrf_token %}
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name"><br>
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email"><br>
+    <label for="feedback">Feedback:</label><br>
+    <textarea id="feedback" name="feedback"></textarea><br><br>
+    <button type="submit" value="Submit">Submit</button>
+</form>
+
+<h2>Feedbacks: </h2>
+{% for i in feedback_list %}
+    <p>Name: {{ i.name }}</p>
+    <p>Email: {{ i.email }}</p>
+    <p>Feedback: {{ i.feedback }}</p>
+    <a href="{% url 'delete_feedback' forloop.counter0 %}">Delete</a>
+    <hr>
+{% endfor %}
+    
+</body>
+</html>
